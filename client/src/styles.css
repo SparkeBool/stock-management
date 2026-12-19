@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { min-height: 100%; }
+body { margin: 0; background: #faf7ff; color: #2e1065; }
+* { box-sizing: border-box; }
+
+.brand-button {
+  background-color: #6b21a8 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(212, 175, 55, .75);
+  box-shadow: 0 8px 24px rgba(46, 16, 101, .28);
+  transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.brand-button:hover {
+  background-color: #581c87 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(46, 16, 101, .34);
+}
+
+.login-background {
+  background-image: url('/login-background.svg');
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.login-card {
+  border: 1px solid rgba(255, 255, 255, .72);
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 24px 70px rgba(30, 10, 67, .38);
+  backdrop-filter: blur(18px);
+}
+
+.login-card input {
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+.login-card input:focus {
+  background-color: #fff;
+}
+
+@media (max-width: 640px) {
+  .login-background {
+    background-position: 62% center;
+    background-attachment: scroll;
+  }
+
+  .login-card {
+    background: rgba(255, 255, 255, .96);
+  }
+}
