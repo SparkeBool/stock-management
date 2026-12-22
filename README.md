@@ -12,7 +12,7 @@ Initial administrator setup is only available when no administrator exists. Send
 
 ## Production
 
-Set `NODE_ENV=production`, a real `SESSION_SECRET`, `MONGODB_URI`, and `FRONTEND_ORIGIN`. Serve the frontend and API over HTTPS.
+Set `NODE_ENV=production`, a real `SESSION_SECRET`, `MONGODB_URI`, and `FRONTEND_ORIGIN`. `FRONTEND_ORIGIN` must be the frontend's HTTPS origin (a trailing slash is accepted). Serve the frontend and API over HTTPS.
 
 For a separately hosted frontend/API, copy `client/.env.example` to `client/.env.production` and set `VITE_API_URL` to the API base URL, including `/api` (for example, `https://api.example.com/api`). Vite embeds this value in the frontend build, so it is configuration—not a secret. Build with `npm run build`, then start the API with `npm start`.
 

@@ -15,7 +15,7 @@ import { Administrator, Session, Product, StockTransaction, AuditLog } from './m
 const app = express();
 const isProduction = process.env.NODE_ENV === 'production';
 const port = Number(process.env.PORT || 5000);
-const origin = process.env.FRONTEND_ORIGIN || 'http://localhost:5173';
+const origin = (process.env.FRONTEND_ORIGIN || 'http://localhost:5173').trim().replace(/\/+$/, '');
 const sessionDuration = 5 * 60 * 1000;
 const cookieName = 'rao_session';
 
@@ -282,9 +282,12 @@ app.get('/api/stock/transactions', async (req, res) => {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const clientDist = path.join(__dirname, '../../client/dist');
-if (isProduction && existsSync(clientDist)) {
+const hasClientDist = existsSync(clientDist);
+if (isProduction && hasClientDist) {
   app.use(express.static(clientDist));
   app.get('*', (req, res) => res.sendFile(path.join(clientDist, 'index.html')));
+} else {
+  app.get('/', (req, res) => res.json({ status: 'ok', service: 'RAO-TECH API' }));
 }
 
 app.use((error, req, res, next) => {
