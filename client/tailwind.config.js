@@ -3,8 +3,8 @@ export default {
   theme: {
     extend: {
       colors: {
-        brandPurple: '#6B21A8',
-        brandGold: '#D4AF37'
+        brandPrimary: '#2563EB',
+        brandAccent: '#0F172A'
       }
     }
   },

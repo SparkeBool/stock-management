@@ -18,7 +18,7 @@ function Field({ label, className = '', ...props }) {
   return (
     <label className={`block ${className}`}>
       <span className="mb-1.5 block text-sm font-medium text-slate-700">{label}</span>
-      <input {...props} className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base outline-none focus:border-brandPurple focus:ring-2 focus:ring-purple-100" />
+      <input {...props} className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base outline-none focus:border-brandPrimary focus:ring-2 focus:ring-blue-100" />
     </label>
   );
 }
@@ -64,8 +64,8 @@ function AuthScreen({ setupRequired, onAuthenticated }) {
     <main className="login-background flex min-h-screen items-center justify-center px-4 py-8">
       <form onSubmit={submit} className="login-card w-full max-w-sm rounded-3xl p-6 sm:p-8">
         <div className="mb-7 text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brandPurple to-purple-900 text-sm font-bold text-brandGold shadow-lg">RT</div>
-          <h1 className="text-xl font-bold tracking-tight text-purple-950">RAO-TECH TRADINGS ENTERPRISES</h1>
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brandPrimary to-blue-900 text-sm font-bold text-white shadow-lg">RT</div>
+          <h1 className="text-xl font-bold tracking-tight text-slate-900">RAO-TECH TRADINGS ENTERPRISES</h1>
           <p className="mt-1 text-sm text-slate-500">{setupRequired ? 'Initial administrator setup' : 'Stock Management Login'}</p>
         </div>
         {setupRequired && <Field label="Email" name="email" type="email" value={form.email} onChange={change} placeholder="Administrator email" />}
@@ -75,7 +75,7 @@ function AuthScreen({ setupRequired, onAuthenticated }) {
           <label className="block">
             <span className="mb-1.5 block text-sm font-medium text-slate-700">Password</span>
             <div className="relative">
-              <input name="password" type={showPassword ? 'text' : 'password'} value={form.password} onChange={change} autoComplete={setupRequired ? 'new-password' : 'current-password'} required className="w-full rounded-lg border border-slate-300 px-3 py-2.5 pr-11 text-base outline-none focus:border-brandPurple focus:ring-2 focus:ring-purple-100" />
+              <input name="password" type={showPassword ? 'text' : 'password'} value={form.password} onChange={change} autoComplete={setupRequired ? 'new-password' : 'current-password'} required className="w-full rounded-lg border border-slate-300 px-3 py-2.5 pr-11 text-base outline-none focus:border-brandPrimary focus:ring-2 focus:ring-blue-100" />
               <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-md p-2 text-slate-500" aria-label="Show or hide password">{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button>
             </div>
           </label>
@@ -276,7 +276,7 @@ function Inventory() {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <header className="sticky top-0 z-30 border-b-2 border-brandGold bg-white">
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
           <div className="min-w-0">
             <p className="truncate text-xs font-bold tracking-wide text-slate-500">RAO-TECH TRADINGS ENTERPRISES</p>
@@ -297,32 +297,32 @@ function Inventory() {
 
       <main className="mx-auto max-w-7xl px-3 py-4 sm:px-4">
         <section className="mb-4 grid grid-cols-3 gap-2 sm:gap-3" aria-label="Inventory summary">
-          <div className="rounded-xl border border-brandGold/40 bg-gradient-to-br from-brandPurple to-purple-900 p-3 text-brandGold shadow-lg sm:p-4">
+          <div className="rounded-xl bg-gradient-to-br from-brandPrimary to-blue-900 p-3 text-white shadow-sm sm:p-4">
             <PackagePlus className="mb-2" size={22} />
             <p className="text-[10px] uppercase tracking-wide opacity-80 sm:text-xs">Available stock</p>
             <strong className="text-lg sm:text-2xl">{total}</strong>
           </div>
-          <div className="rounded-xl border border-brandGold/40 bg-white p-3 shadow-sm sm:p-4">
-            <ShoppingCart className="mb-2 text-brandPurple" size={22} />
+          <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+            <ShoppingCart className="mb-2 text-brandPrimary" size={22} />
             <p className="text-[10px] uppercase tracking-wide text-slate-500 sm:text-xs">Items</p>
-            <strong className="text-lg text-brandPurple sm:text-2xl">{products.length}</strong>
+            <strong className="text-lg text-brandPrimary sm:text-2xl">{products.length}</strong>
           </div>
           <button
             type="button"
             onClick={() => setLowStockOnly((current) => !current)}
             aria-pressed={lowStockOnly}
-            className={`rounded-xl border border-brandGold/40 p-3 text-left shadow-sm transition sm:p-4 ${lowStockOnly ? 'bg-brandPurple text-brandGold ring-2 ring-brandGold' : 'bg-brandGold/20 hover:bg-brandGold/30'}`}
+            className={`rounded-xl border p-3 text-left shadow-sm transition sm:p-4 ${lowStockOnly ? 'border-brandPrimary bg-brandPrimary text-white ring-2 ring-blue-200' : 'border-slate-200 bg-white hover:bg-slate-50'}`}
           >
-            <History className={`mb-2 ${lowStockOnly ? 'text-brandGold' : 'text-brandPurple'}`} size={22} />
-            <p className={`text-[10px] uppercase tracking-wide sm:text-xs ${lowStockOnly ? 'text-brandGold' : 'text-slate-500'}`}>{lowStockOnly ? 'Showing low stock' : 'Low stock'}</p>
-            <strong className={`text-lg sm:text-2xl ${lowStockOnly ? 'text-brandGold' : 'text-brandPurple'}`}>{lowStock}</strong>
+            <History className={`mb-2 ${lowStockOnly ? 'text-white' : 'text-brandPrimary'}`} size={22} />
+            <p className={`text-[10px] uppercase tracking-wide sm:text-xs ${lowStockOnly ? 'text-blue-100' : 'text-slate-500'}`}>{lowStockOnly ? 'Showing low stock' : 'Low stock'}</p>
+            <strong className={`text-lg sm:text-2xl ${lowStockOnly ? 'text-white' : 'text-brandPrimary'}`}>{lowStock}</strong>
           </button>
         </section>
 
         <div className="mb-3 flex items-center gap-2">
           <div className="relative min-w-0 flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
-            <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search products" className="h-11 w-full rounded-lg border border-slate-300 bg-white pl-10 pr-9 text-base outline-none focus:border-brandPurple" />
+            <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search products" className="h-11 w-full rounded-lg border border-slate-300 bg-white pl-10 pr-9 text-base outline-none focus:border-brandPrimary" />
             {search && <button onClick={() => setSearch('')} className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-slate-400" aria-label="Clear search"><X size={17} /></button>}
           </div>
           <div className="hidden h-11 items-center rounded-lg border border-slate-200 bg-white px-3 text-sm sm:flex"><span className="mr-2 text-slate-500">Available</span><strong>{total}</strong></div>
@@ -330,7 +330,7 @@ function Inventory() {
         </div>
         <div className="mb-3 flex items-center justify-between sm:hidden">
           <span className="text-sm text-slate-500">Total available stock</span>
-          <strong className="rounded-full bg-brandGold px-3 py-1 text-sm text-brandPurple">{total}</strong>
+          <strong className="rounded-full bg-blue-100 px-3 py-1 text-sm text-blue-700">{total}</strong>
         </div>
 
         <div className="space-y-2 sm:hidden">

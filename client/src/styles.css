@@ -3,21 +3,21 @@
 @tailwind utilities;
 
 html, body, #root { min-height: 100%; }
-body { margin: 0; background: #faf7ff; color: #2e1065; }
+body { margin: 0; background: #f8fafc; color: #0f172a; }
 * { box-sizing: border-box; }
 
 .brand-button {
-  background-color: #6b21a8 !important;
+  background-color: #2563eb !important;
   color: #ffffff !important;
-  border: 1px solid rgba(212, 175, 55, .75);
-  box-shadow: 0 8px 24px rgba(46, 16, 101, .28);
+  border: 1px solid #2563eb;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, .22);
   transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
 }
 
 .brand-button:hover {
-  background-color: #581c87 !important;
+  background-color: #1d4ed8 !important;
   transform: translateY(-1px);
-  box-shadow: 0 12px 28px rgba(46, 16, 101, .34);
+  box-shadow: 0 12px 28px rgba(37, 99, 235, .28);
 }
 
 .login-background {
@@ -30,7 +30,7 @@ body { margin: 0; background: #faf7ff; color: #2e1065; }
 .login-card {
   border: 1px solid rgba(255, 255, 255, .72);
   background: rgba(255, 255, 255, .94);
-  box-shadow: 0 24px 70px rgba(30, 10, 67, .38);
+  box-shadow: 0 24px 70px rgba(15, 23, 42, .22);
   backdrop-filter: blur(18px);
 }
 

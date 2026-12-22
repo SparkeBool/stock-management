@@ -40,7 +40,7 @@ function setSessionCookie(res, token) {
   res.cookie(cookieName, token, {
     httpOnly: true,
     secure: isProduction,
-    sameSite: isProduction ? 'strict' : 'lax',
+    sameSite: isProduction ? 'none' : 'lax',
     maxAge: sessionDuration,
     path: '/'
   });
