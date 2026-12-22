@@ -8,6 +8,7 @@ import rateLimit from 'express-rate-limit';
 import crypto from 'crypto';
 import bcrypt from 'bcryptjs';
 import path from 'path';
+import { existsSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { Administrator, Session, Product, StockTransaction, AuditLog } from './models.js';
 
@@ -280,9 +281,10 @@ app.get('/api/stock/transactions', async (req, res) => {
 });
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-if (isProduction) {
-  app.use(express.static(path.join(__dirname, '../../client/dist')));
-  app.get('*', (req, res) => res.sendFile(path.join(__dirname, '../../client/dist/index.html')));
+const clientDist = path.join(__dirname, '../../client/dist');
+if (isProduction && existsSync(clientDist)) {
+  app.use(express.static(clientDist));
+  app.get('*', (req, res) => res.sendFile(path.join(clientDist, 'index.html')));
 }
 
 app.use((error, req, res, next) => {

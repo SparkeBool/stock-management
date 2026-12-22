@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Eye, EyeOff, Plus, Search, MoreVertical, Pencil, PackagePlus, ShoppingCart, Trash2, LogOut, UserCircle, History, X, KeyRound } from 'lucide-react';
 
-const API = '/api';
+const API = import.meta.env.VITE_API_URL || '/api';
 
 async function api(path, options = {}) {
   const response = await fetch(API + path, {
