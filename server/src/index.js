@@ -152,6 +152,11 @@ app.get('/api/products', async (req, res) => {
   res.json(products);
 });
 
+app.get('/api/products/archived', async (req, res) => {
+  const products = await Product.find({ isArchived: true }).sort({ updatedAt: -1 });
+  res.json(products);
+});
+
 app.post('/api/products', async (req, res, next) => {
   try {
     const name = String(req.body.name || '').trim();
@@ -219,6 +224,29 @@ app.delete('/api/products/:id', async (req, res, next) => {
     });
     refreshSession(req, res);
     res.json({ message: 'Product archived.' });
+  } catch (error) { next(error); }
+});
+
+app.post('/api/products/:id/restore', async (req, res, next) => {
+  try {
+    const product = await Product.findOne({ _id: req.params.id, isArchived: true });
+    if (!product) return res.status(404).json({ message: 'Archived item not found.' });
+    const duplicate = await Product.findOne({
+      _id: { $ne: product._id },
+      name: { $regex: `^${product.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, $options: 'i' },
+      isArchived: false
+    });
+    if (duplicate) return res.status(409).json({ message: 'An active item with this name already exists.' });
+    product.isArchived = false;
+    await product.save();
+    await AuditLog.create({
+      action: 'item-restored',
+      subject: product.name,
+      details: 'Archived item restored.',
+      actor: req.admin.username
+    });
+    refreshSession(req, res);
+    res.json(product);
   } catch (error) { next(error); }
 });
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Eye, EyeOff, Plus, Search, MoreVertical, Pencil, PackagePlus, ShoppingCart, Trash2, LogOut, UserCircle, History, X, KeyRound } from 'lucide-react';
+import { Eye, EyeOff, Plus, Search, MoreVertical, Pencil, PackagePlus, ShoppingCart, Trash2, LogOut, UserCircle, History, X, KeyRound, ArchiveRestore } from 'lucide-react';
 
 const API = import.meta.env.VITE_API_URL || '/api';
 
@@ -198,6 +198,7 @@ function Inventory() {
   const [toast, setToast] = useState('');
   const [lowStockOnly, setLowStockOnly] = useState(false);
   const [history, setHistory] = useState(null);
+  const [archived, setArchived] = useState(null);
   const menuRef = useRef(null);
 
   async function load(query = '') {
@@ -247,6 +248,20 @@ function Inventory() {
     try { setHistory(await api('/stock/transactions')); } catch (error) { setToast(error.message); }
   }
 
+  async function openArchived() {
+    setProfileMenu(false);
+    try { setArchived(await api('/products/archived')); } catch (error) { setToast(error.message); }
+  }
+
+  async function restoreProduct(product) {
+    try {
+      await api(`/products/${product._id}/restore`, { method: 'POST', body: '{}' });
+      setArchived((current) => current.filter((item) => item._id !== product._id));
+      setToast('Item restored.');
+      load(search);
+    } catch (error) { setToast(error.message); }
+  }
+
   async function logout() {
     await api('/auth/logout', { method: 'POST', body: '{}' }).catch(() => {});
     window.location.reload();
@@ -287,6 +302,7 @@ function Inventory() {
             {profileMenu && (
               <div className="absolute right-0 top-12 w-52 rounded-xl border border-slate-200 bg-white py-1 shadow-lg">
                 <button onClick={openHistory} className="flex w-full items-center gap-3 px-4 py-3 text-sm hover:bg-slate-50"><History size={17} />Transaction History</button>
+                <button onClick={openArchived} className="flex w-full items-center gap-3 px-4 py-3 text-sm hover:bg-slate-50"><ArchiveRestore size={17} />Archived Items</button>
                 <button onClick={() => { setProfileMenu(false); setModal({ type: 'password' }); }} className="flex w-full items-center gap-3 px-4 py-3 text-sm hover:bg-slate-50"><KeyRound size={17} />Change Password</button>
                 <button onClick={logout} className="flex w-full items-center gap-3 px-4 py-3 text-sm text-red-700 hover:bg-red-50"><LogOut size={17} />Logout</button>
               </div>
@@ -428,6 +444,23 @@ function Inventory() {
                 {item.details && <p className="mt-1 text-sm text-slate-600">{item.details}</p>}
                 {item.actor && <p className="mt-1 text-xs text-slate-500">By {item.actor}</p>}
                 <p className="mt-1 text-xs text-slate-400">{new Date(item.transactionDate).toLocaleString()}</p>
+              </div>
+            ))}
+          </div>
+        </Modal>
+      )}
+      {archived && (
+        <Modal title="Archived Items" onClose={() => setArchived(null)}>
+          <div className="max-h-[65vh] space-y-2 overflow-y-auto">
+            {archived.length === 0 ? <p className="py-8 text-center text-sm text-slate-500">No archived items.</p> : archived.map((item) => (
+              <div key={item._id} className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 p-3">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold">{item.name}</p>
+                  <p className="mt-1 text-xs text-slate-500">Available stock: {item.currentStock}</p>
+                </div>
+                <button onClick={() => restoreProduct(item)} className="flex shrink-0 items-center gap-2 rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50">
+                  <ArchiveRestore size={16} />Restore
+                </button>
               </div>
             ))}
           </div>

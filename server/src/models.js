@@ -35,7 +35,7 @@ const transactionSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 const auditLogSchema = new mongoose.Schema({
-  action: { type: String, enum: ['item-created', 'item-edited', 'item-archived', 'password-changed'], required: true, index: true },
+  action: { type: String, enum: ['item-created', 'item-edited', 'item-archived', 'item-restored', 'password-changed'], required: true, index: true },
   subject: { type: String, required: true },
   details: { type: String, required: true },
   actor: { type: String, required: true },
